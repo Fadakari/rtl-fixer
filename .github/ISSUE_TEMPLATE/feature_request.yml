@@ -1,0 +1,12 @@
+name: "پیشنهاد قابلیت جدید (Feature Request)"
+description: "پیشنهاد فرمت جدید یا بهبود عملکرد برنامه"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: feature
+    attributes:
+      label: "قابلیت یا فرمت پیشنهادی"
+      description: "توضیح دهید چه مشکلی از کاربران را حل می‌کند."
+    validations:
+      required: true

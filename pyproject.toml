@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtl-fixer"
+version = "2.2.0"
+description = "Lossless minimal-dependency Persian & Arabic RTL/BiDi fixer for Word (.docx), PowerPoint (.pptx), Excel (.xlsx), LibreOffice (.odt/.odp/.ods), and Subtitles (.srt/.vtt)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Erfan Fadakar", email = "hoseni.erfan85@gmail.com"},
+]
+keywords = [
+    "rtl",
+    "bidi",
+    "persian",
+    "arabic",
+    "farsi",
+    "docx",
+    "pptx",
+    "xlsx",
+    "odt",
+    "srt",
+    "vtt",
+    "word",
+    "powerpoint",
+    "excel",
+    "subtitles",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "lxml>=5.0.0",
+]
+
+[project.optional-dependencies]
+gui = ["customtkinter>=5.2.0"]
+
+[project.urls]
+Homepage = "https://fadakar-dev.ir"
+YouTube = "https://www.youtube.com/@ErfanFadakar-f8m"
+Telegram = "https://t.me/fadakardev"
+Community = "https://t.me/fadakargroup"
+Instagram = "https://instagram.com/fadakardev"
+
+[project.scripts]
+rtl-fixer = "rtl_fixer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rtl_fixer*"]

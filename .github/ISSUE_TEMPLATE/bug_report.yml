@@ -1,0 +1,43 @@
+name: "گزارش خطا (Bug Report)"
+description: "اگر فایلی درست راست‌چین نشد یا برنامه خطایی داد، اینجا گزارش کنید"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ممنون از گزارش شما! برای پاسخ سریع‌تر می‌توانید در [گروه تلگرام پشتیبانی](https://t.me/fadakargroup) هم پیام بدهید.
+  - type: dropdown
+    id: format
+    attributes:
+      label: "فرمت فایل چیست؟"
+      options:
+        - Word (.docx)
+        - PowerPoint (.pptx)
+        - Excel (.xlsx)
+        - LibreOffice (.odt / .odp / .ods)
+        - Subtitle (.srt / .vtt)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: "سیستم‌عامل"
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "توضیح مشکل"
+      description: "چه اتفاقی افتاد و انتظار داشتید خروجی چطور باشد؟"
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: "متن یا نمونه فایل (در صورت امکان)"
+      description: "می‌توانید فایل نمونه یا اسکرین‌شات خروجی را اینجا پیوست کنید."

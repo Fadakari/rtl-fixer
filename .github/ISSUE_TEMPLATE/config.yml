@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "💬 گروه پشتیبانی تلگرام (پاسخ سریع به سوالات و خطاها)"
+    url: https://t.me/fadakargroup
+    about: "مشکل یا سوالی دارید؟ در گروه تلگرام بپرسید."
+  - name: "📣 کانال تلگرام و آموزش‌ها"
+    url: https://t.me/fadakardev
+    about: "اطلاع از آپدیت‌های جدید، پروژه‌ها و نکات برنامه‌نویسی."
+  - name: "🌐 وب‌سایت رسمی توسعه‌دهنده"
+    url: https://fadakar-dev.ir
+    about: "سایر ابزارها، مقالات و پروژه‌های عرفان فداکار."

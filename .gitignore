@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+*_RTL.docx
+*_RTL.pptx
+*_Fix.docx
+*_fixed.docx
+~$*.docx
+~$*.pptx
+.pytest_cache/
