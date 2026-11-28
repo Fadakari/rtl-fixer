@@ -6,7 +6,9 @@
 
 *Lossless, minimal-dependency Persian & Arabic RTL/BiDi layout fixer for **Word (`.docx`)**, **PowerPoint (`.pptx`)**, **Excel (`.xlsx`)**, **LibreOffice (`.odt`/`.odp`/`.ods`)**, and **Subtitles (`.srt`/`.vtt`)**.*
 
-[![Tests](https://img.shields.io/badge/Tests-15%20Passing-2ea44f?style=for-the-badge)](#اجرای-تستها)
+[![CI Tests](https://github.com/Fadakari/rtl-fixer/actions/workflows/ci.yml/badge.svg)](https://github.com/Fadakari/rtl-fixer/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/Fadakari/rtl-fixer?style=for-the-badge&color=gold)](https://github.com/Fadakari/rtl-fixer/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/Fadakari/rtl-fixer/total?style=for-the-badge&color=success)](https://github.com/Fadakari/rtl-fixer/releases)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Platforms](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-555555?style=for-the-badge)](#نصب-و-اجرا)
@@ -70,7 +72,7 @@
 
 ### روش ۱: دانلود فایل آماده (بدون نیاز به نصب پایتون)
 
-از بخش **[Releases](../../releases)** نسخه سیستم‌عامل خود را دانلود و مستقیماً اجرا کنید:
+از بخش **[Releases](https://github.com/Fadakari/rtl-fixer/releases/latest)** نسخه سیستم‌عامل خود را دانلود و مستقیماً اجرا کنید:
 
 - **ویندوز:** `RTL-Fixer-Windows.exe` (پشتیبانی کامل از Drag & Drop فایل و پوشه)
 - **لینوکس:** `RTL-Fixer-Linux`
@@ -82,7 +84,8 @@
 ### روش ۲: اجرای تک‌کلیکی پس از Clone (مناسب کاربرانی که با ترمینال راحت نیستند)
 
 ```bash
-git clone <REPOSITORY_URL>
+git clone https://github.com/Fadakari/rtl-fixer.git
+cd rtl-fixer
 ```
 سپس بدون نیاز به ساخت دستی محیط یا دستور پیچیده، فایل لانچر سیستم‌عامل خود را اجرا کنید (در اجرای اول به‌صورت خودکار محیط `.venv` را آماده می‌کند):
 - **ویندوز:** دو بار کلیک روی `launchers/Launch_Windows.bat`

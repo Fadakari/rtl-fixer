@@ -49,8 +49,8 @@ class WordFixerApp(ctk.CTk):
     def __init__(self, initial_inputs: list[str] | None = None) -> None:
         super().__init__()
         self.title(rtl_ui(f"اصلاح‌گر هوشمند راست‌چین اسناد و زیرنویس (v{__version__})"))
-        self.geometry("800x840")
-        self.minsize(720, 730)
+        self.geometry("820x840")
+        self.minsize(760, 730)
 
         self.queued_files: list[Path] = []
         self.last_output_dir: Path | None = None
@@ -340,30 +340,31 @@ class WordFixerApp(ctk.CTk):
         links_box.grid(row=0, column=0, padx=10, pady=6, sticky="w")
 
         social_links = [
+            ("گیت‌هاب ⭐", "https://github.com/Fadakari/rtl-fixer"),
             ("اینستاگرام", "https://instagram.com/fadakardev"),
             ("گروه تلگرام", "https://t.me/fadakargroup"),
             ("کانال تلگرام", "https://t.me/fadakardev"),
             ("یوتیوب", "https://www.youtube.com/@ErfanFadakar-f8m"),
-            ("سایت fadakar-dev.ir", "https://fadakar-dev.ir"),
+            ("fadakar-dev.ir", "https://fadakar-dev.ir"),
         ]
         for label, url in social_links:
             btn = ctk.CTkButton(
                 links_box,
-                text=label,
+                text=rtl_ui(label),
                 command=lambda u=url: webbrowser.open(u),
                 font=FONT_HINT,
                 fg_color=("gray75", "gray25"),
                 hover_color=("gray65", "gray35"),
                 text_color=("gray15", "gray90"),
                 height=26,
-                width=82,
+                width=0,
                 corner_radius=6,
             )
-            btn.pack(side="left", padx=3)
+            btn.pack(side="left", padx=2)
 
         ctk.CTkLabel(
             footer,
-            text=rtl_ui("ساخته‌شده توسط عرفان فداکار | پشتیبانی و آموزش:"),
+            text=rtl_ui("ساخته‌شده توسط عرفان فداکار:"),
             font=FONT_HINT,
             text_color=("gray35", "gray70"),
             anchor="e",

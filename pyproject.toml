@@ -51,6 +51,9 @@ gui = ["customtkinter>=5.2.0"]
 
 [project.urls]
 Homepage = "https://fadakar-dev.ir"
+Repository = "https://github.com/Fadakari/rtl-fixer"
+Issues = "https://github.com/Fadakari/rtl-fixer/issues"
+Releases = "https://github.com/Fadakari/rtl-fixer/releases"
 YouTube = "https://www.youtube.com/@ErfanFadakar-f8m"
 Telegram = "https://t.me/fadakardev"
 Community = "https://t.me/fadakargroup"
