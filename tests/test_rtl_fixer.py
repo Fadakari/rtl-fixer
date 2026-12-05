@@ -564,5 +564,79 @@ class CliAndErrorTests(unittest.TestCase):
                 self.assertTrue((out_dir / fname).exists(), f"Missing {fname}")
 
 
+class WebUiTests(unittest.TestCase):
+    def test_web_ui_rtl_html_upload_download_and_local_path(self) -> None:
+        import base64
+        import json
+        import threading
+        import urllib.request
+        from rtl_fixer.web_ui import create_web_server
+
+        server, state = create_web_server(idle_auto_exit=False)
+        port = server.server_address[1]
+        t = threading.Thread(target=server.serve_forever, daemon=True)
+        t.start()
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+        try:
+            # 1. Verify HTML page declares lang="fa" dir="rtl" and renders clean UTF-8
+            with opener.open(f"http://127.0.0.1:{port}/", timeout=5) as r:
+                page = r.read().decode("utf-8")
+            self.assertIn('<html lang="fa" dir="rtl">', page)
+            self.assertIn("https://github.com/Fadakari/rtl-fixer", page)
+
+            with tempfile.TemporaryDirectory() as td:
+                td_path = Path(td)
+                doc_path = td_path / "demo.docx"
+                srt_path = td_path / "sub.srt"
+                _make_sample_docx(doc_path)
+                srt_path.write_text("1\n00:00:01,000 --> 00:00:02,000\nسلام )تست(\n", encoding="utf-8")
+
+                # 2. Upload two files via /api/process-upload -> returns download links + ZIP link
+                payload = json.dumps(
+                    {
+                        "files": [
+                            {"name": "demo.docx", "data_b64": base64.b64encode(doc_path.read_bytes()).decode("ascii")},
+                            {"name": "sub.srt", "data_b64": base64.b64encode(srt_path.read_bytes()).decode("ascii")},
+                        ],
+                        "options": {"preserve_justify": False},
+                    }
+                ).encode("utf-8")
+                req = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/api/process-upload",
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                )
+                with opener.open(req, timeout=10) as resp:
+                    res_data = json.loads(resp.read().decode("utf-8"))
+
+                self.assertEqual(len(res_data["results"]), 2)
+                self.assertTrue(all(x["success"] for x in res_data["results"]))
+                self.assertIsNotNone(res_data["zip_url"])
+
+                # 3. Download single processed file and ZIP archive
+                with opener.open(f"http://127.0.0.1:{port}{res_data['results'][0]['download_url']}", timeout=5) as dl:
+                    self.assertTrue(dl.read().startswith(b"PK"))
+                with opener.open(f"http://127.0.0.1:{port}{res_data['zip_url']}", timeout=5) as zdl:
+                    with zipfile.ZipFile(io_bytes := __import__("io").BytesIO(zdl.read()), "r") as zf:
+                        self.assertEqual(sorted(zf.namelist()), ["demo_RTL.docx", "sub_RTL.srt"])
+                        del io_bytes
+
+                # 4. Process local path directly -> writes demo_RTL.docx beside demo.docx
+                local_req = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/api/process-local",
+                    data=json.dumps({"path": str(doc_path), "options": {}}).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                with opener.open(local_req, timeout=10) as lresp:
+                    ldata = json.loads(lresp.read().decode("utf-8"))
+                self.assertTrue(ldata["results"][0]["success"])
+                self.assertTrue((td_path / "demo_RTL.docx").exists())
+        finally:
+            server.shutdown()
+            server.server_close()
+            state.cleanup()
+
+
 if __name__ == "__main__":
     unittest.main()

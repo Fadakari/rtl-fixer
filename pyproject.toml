@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rtl-fixer"
-version = "2.2.0"
-description = "Lossless minimal-dependency Persian & Arabic RTL/BiDi fixer for Word (.docx), PowerPoint (.pptx), Excel (.xlsx), LibreOffice (.odt/.odp/.ods), and Subtitles (.srt/.vtt)"
+version = "2.3.0"
+description = "Zero-bloat cross-platform Persian & Arabic RTL/BiDi fixer for Word (.docx), PowerPoint (.pptx), Excel (.xlsx), LibreOffice (.odt/.odp/.ods), and Subtitles (.srt/.vtt)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -16,8 +16,8 @@ keywords = [
     "rtl",
     "bidi",
     "persian",
-    "arabic",
     "farsi",
+    "arabic",
     "docx",
     "pptx",
     "xlsx",
@@ -45,9 +45,6 @@ classifiers = [
 dependencies = [
     "lxml>=5.0.0",
 ]
-
-[project.optional-dependencies]
-gui = ["customtkinter>=5.2.0"]
 
 [project.urls]
 Homepage = "https://fadakar-dev.ir"

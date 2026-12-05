@@ -9,7 +9,7 @@ from .processor import build_output_path, fix_batch, fix_file
 from .subtitle_fixer import SubtitleFixer
 from .xlsx_fixer import XlsxFixer
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 
 __all__ = [
     "__version__",
